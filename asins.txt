@@ -1,0 +1,4 @@
+# One ASIN per line. Lines starting with # are ignored.
+# Find the ASIN in the product URL: amazon.in/dp/B0XXXXXXXX
+B0EXAMPLE1
+B0EXAMPLE2
