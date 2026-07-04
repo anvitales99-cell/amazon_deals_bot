@@ -75,32 +75,39 @@ def save_state(state: dict) -> None:
 
 def discover_asins_from_deals_page(max_items: int = 40) -> list[str]:
     """
-    Scrape amazon.in's deals listing page for candidate ASINs, instead of
-    relying on a hand-maintained list.
+    Scrape amazon.in's deals listing page for candidate ASINs using a real
+    headless browser (Playwright), since a plain `requests` call returns
+    zero deal tiles — confirmed empirically: the page ships an empty shell
+    and populates deal cards via client-side JS after load. `requests`
+    never executes that JS, so it never sees the tiles.
 
-    Untested against live amazon.in markup as of writing — [Guessing] deal
-    tiles typically expose the ASIN via a `data-asin` attribute on Amazon
-    sites generally, but this page is more likely to be JS-rendered than a
-    single product page. If this returns an empty list, that's the likely
-    reason: the deal tiles aren't in the raw HTML `requests` receives, and
-    the page needs a headless browser (Playwright/Selenium) to render
-    first. That's a bigger, more fragile change — don't add it speculatively
-    until you've confirmed this simple version actually returns nothing.
+    Still fragile: Amazon can change the wait target, the grid layout, or
+    add bot-detection challenges that Playwright's default headless
+    fingerprint gets flagged by. This gets you past the JS-rendering
+    problem specifically — it does not eliminate blocking risk generally.
     """
-    url = "https://www.amazon.in/deals"
-    try:
-        resp = requests.get(url, headers=HEADERS, timeout=15)
-    except requests.RequestException as e:
-        print(f"Deals page request failed: {e}")
-        return []
-
-    if resp.status_code != 200:
-        print(f"Deals page returned status {resp.status_code} (possibly blocked)")
-        return []
-
-    soup = BeautifulSoup(resp.text, "html.parser")
+    from playwright.sync_api import sync_playwright
 
     asins = []
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            page = browser.new_page(
+                user_agent=HEADERS["User-Agent"],
+                locale="en-IN",
+            )
+            page.goto("https://www.amazon.in/deals", timeout=30000)
+            # Give client-side rendering time to populate deal tiles.
+            page.wait_for_timeout(4000)
+
+            html = page.content()
+            browser.close()
+    except Exception as e:
+        print(f"Deals page render failed: {e}")
+        return []
+
+    soup = BeautifulSoup(html, "html.parser")
+
     for el in soup.select("[data-asin]"):
         asin = el.get("data-asin", "").strip()
         if asin and re.fullmatch(r"[A-Z0-9]{10}", asin) and asin not in asins:
@@ -108,8 +115,18 @@ def discover_asins_from_deals_page(max_items: int = 40) -> list[str]:
         if len(asins) >= max_items:
             break
 
+    if not asins:
+        # Fallback: pull ASINs out of any /dp/ links in the rendered page
+        for link in soup.select("a[href*='/dp/']"):
+            match = re.search(r"/dp/([A-Z0-9]{10})", link.get("href", ""))
+            if match and match.group(1) not in asins:
+                asins.append(match.group(1))
+            if len(asins) >= max_items:
+                break
+
     print(f"Discovered {len(asins)} candidate ASIN(s) from deals page")
     return asins
+
 
 def _parse_price(text: str) -> float | None:
     """Turn '₹1,234.00' or '1,234' into 1234.0. Returns None if unparseable."""
