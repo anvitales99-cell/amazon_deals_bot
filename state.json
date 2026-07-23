@@ -239,5 +239,9 @@
   "B0GY3JRP3X": {
     "last_price": 88990.0,
     "last_posted_ts": 1784833702
+  },
+  "B0GFW6KBZP": {
+    "last_price": 300.0,
+    "last_posted_ts": 1784849250
   }
 }
