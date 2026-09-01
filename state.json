@@ -146,7 +146,7 @@
     "last_price": 249990.0
   },
   "B0GX9GCM48": {
-    "last_price": 86999.0,
+    "last_price": 89999.0,
     "last_posted_ts": 1784224200
   },
   "B0GTZ9TSDJ": {
@@ -611,5 +611,9 @@
   "B0FSLT35WH": {
     "last_price": 2299.0,
     "last_posted_ts": 1788222016
+  },
+  "B0HD6XYSL3": {
+    "last_price": 57999.0,
+    "last_posted_ts": 1788306294
   }
 }
