@@ -303,7 +303,7 @@
     "last_price": 349.0
   },
   "B0GQTSHLLR": {
-    "last_price": 3999.0,
+    "last_price": 3799.0,
     "last_posted_ts": 1785360488
   },
   "B0FBS6YXQC": {
@@ -618,5 +618,13 @@
   },
   "B0GNRFN83N": {
     "last_price": 74599.0
+  },
+  "B0F7R82LHJ": {
+    "last_price": 51999.0,
+    "last_posted_ts": 1788352139
+  },
+  "B0FSNMDJRF": {
+    "last_price": 8997.99,
+    "last_posted_ts": 1788352150
   }
 }
