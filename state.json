@@ -697,5 +697,15 @@
   "B0HBQMYJL4": {
     "last_price": 45990.0,
     "last_posted_ts": 1789040312
+  },
+  "B09KPSZJMV": {
+    "last_price": 181.0
+  },
+  "B0GSCBNHK2": {
+    "last_price": 43999.0
+  },
+  "B0FDL3MWL1": {
+    "last_price": 186999.0,
+    "last_posted_ts": 1789082364
   }
 }
