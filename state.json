@@ -745,5 +745,17 @@
   },
   "B09GP9N5RX": {
     "last_price": 149.0
+  },
+  "B0FY3CMS78": {
+    "last_price": 229.0,
+    "last_posted_ts": 1789338706
+  },
+  "B0CVDPKCLC": {
+    "last_price": 709.0,
+    "last_posted_ts": 1789338713
+  },
+  "B097F7Q8YQ": {
+    "last_price": 999.0,
+    "last_posted_ts": 1789338732
   }
 }
