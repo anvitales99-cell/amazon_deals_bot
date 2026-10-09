@@ -412,7 +412,7 @@
     "last_posted_ts": 1786021296
   },
   "B07Y8SJPHL": {
-    "last_price": 237.0
+    "last_price": 209.0
   },
   "B0G48HZ2GL": {
     "last_price": 378.0
@@ -901,5 +901,8 @@
   },
   "B07M9XYH9K": {
     "last_price": 139.0
+  },
+  "B0FDKV3CK1": {
+    "last_price": 99.0
   }
 }
