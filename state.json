@@ -774,7 +774,8 @@
     "last_posted_ts": 1789430187
   },
   "B09GP8BLSM": {
-    "last_price": 289.0
+    "last_price": 239.0,
+    "last_posted_ts": 1791825405
   },
   "B0GZB2BDK9": {
     "last_price": 699.0,
@@ -934,5 +935,13 @@
   "B0GDG2JFDK": {
     "last_price": 109.0,
     "last_posted_ts": 1791791712
+  },
+  "B0GRGP1B8Y": {
+    "last_price": 799.0,
+    "last_posted_ts": 1791825411
+  },
+  "B00RV73XDG": {
+    "last_price": 99.0,
+    "last_posted_ts": 1791825418
   }
 }
