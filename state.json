@@ -920,7 +920,7 @@
     "last_price": 144.0
   },
   "B078T4KPBQ": {
-    "last_price": 90.0
+    "last_price": 99.0
   },
   "B0CD1RRT75": {
     "last_price": 164.0
@@ -972,5 +972,9 @@
   "B07N8RQ6W7": {
     "last_price": 93.0,
     "last_posted_ts": 1792757033
+  },
+  "B08H88N2N9": {
+    "last_price": 208.0,
+    "last_posted_ts": 1792772924
   }
 }
