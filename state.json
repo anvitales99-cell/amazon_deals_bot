@@ -976,5 +976,9 @@
   "B08H88N2N9": {
     "last_price": 208.0,
     "last_posted_ts": 1792772924
+  },
+  "B018HSHIHY": {
+    "last_price": 57.0,
+    "last_posted_ts": 1792824527
   }
 }
